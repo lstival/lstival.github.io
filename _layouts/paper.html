@@ -1,0 +1,17 @@
+---
+layout: base
+---
+<p class="back"><a href="{{ '/' | relative_url }}">&larr; Home</a></p>
+<article class="paper-page">
+  <h1>{{ page.title }}</h1>
+  <p class="meta">{{ page.authors }}</p>
+  <p class="meta">{% if page.venue and page.venue != "" %}{{ page.venue }}, {% endif %}{{ page.date | date: "%Y" }}</p>
+  {% if page.tldr %}<p class="tldr">{{ page.tldr }}</p>{% endif %}
+  <p class="links">
+    {% if page.paperurl and page.paperurl != "" %}<a href="{{ page.paperurl }}">Paper</a>{% endif %}
+    {% if page.codeurl and page.codeurl != "" %}<a href="{{ page.codeurl }}">Code</a>{% endif %}
+  </p>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

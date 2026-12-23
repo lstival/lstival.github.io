@@ -1,94 +1,31 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+---
+layout: compress
+---
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title | default: site.title }}</title>
-    <meta name="description" content="{{ page.description | default: site.description }}">
-    <meta name="keywords" content="{{ site.keywords }}">
-    <meta name="author" content="{{ site.author }}">
+{% include base_path %}
 
-    <!-- SEO Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ page.title | default: site.title }}">
-    <meta property="og:description" content="{{ page.description | default: site.description }}">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
 
-    <link rel="stylesheet" href="{{ '/theme/css/style.css' | relative_url }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="icon" type="image/png" href="{{ '/images/icon_logo.png' | relative_url }}">
-</head>
+  <body>
 
-<body>
-    <canvas id="neural-bg"></canvas>
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
 
-    <header class="site-header">
-        <div class="container">
-            <div class="header-content">
-                <div class="site-branding">
-                    <h2 class="site-title">
-                        <a href="{{ '/' | relative_url }}">{{ site.author }}</a>
-                    </h2>
-                    <p class="site-subtitle">Postdoctoral Researcher in Artificial Intelligence</p>
-                </div>
+    {{ content }}
 
-                <nav class="main-nav">
-                    <ul>
-                        <li><a href="{{ '/' | relative_url }}">Home</a></li>
-                        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
-                        <li><a href="{{ '/research-areas/' | relative_url }}">Research</a></li>
-                        <li><a href="{{ '/publications/' | relative_url }}">Publications</a></li>
-                        <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
-                        <li><a href="{{ '/teaching/' | relative_url }}">Teaching</a></li>
-                        <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
-                        <li class="nav-toggle-item">
-                            <button id="theme-toggle" aria-label="Toggle dark mode">
-                                <span class="theme-icon">🌙</span>
-                            </button>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-    </header>
+    <div class="page__footer">
+      <footer>
+        {% include footer/custom.html %}
+        {% include footer.html %}
+      </footer>
+    </div>
 
-    <main class="site-main">
-        <div class="container">
-            {{ content }}
-        </div>
-    </main>
+    {% include scripts.html %}
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-contact">
-                    <p><strong>Leandro Stival</strong><br>
-                        Wageningen University & Research<br>
-                        Wageningen, Netherlands</p>
-                </div>
-
-                <div class="social-links">
-                    {% for link in site.social_links %}
-                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" title="{{ link.title }}">
-                        {{ link.label }}
-                    </a>
-                    {% endfor %}
-                </div>
-
-                <div class="footer-info">
-                    <p>&copy; {{ site.author }}. All rights reserved.</p>
-                    <p class="last-updated">Site updated: January 2026</p>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="{{ '/theme/js/main.js' | relative_url }}"></script>
-</body>
-
+  </body>
 </html>

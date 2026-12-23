@@ -1,0 +1,60 @@
+---
+layout: base
+---
+<header class="row site-header">
+  <img class="portrait" src="{{ '/images/profile-600.jpg' | relative_url }}" alt="Portrait of Leandro Stival" width="180" height="180">
+  <div>
+    {% assign n = site.author.name %}{% assign last = n | slice: -1, 1 %}{% assign len = n.size | minus: 1 %}{% assign rest = n | slice: 0, len %}
+    <h1>{% if site.seasonal_theme == "christmas" %}{{ rest }}<span class="hat-l">{{ last }}</span>{% else %}{{ n }}{% endif %}</h1>
+    <p class="subtitle">Machine learning researcher. Postdoctoral researcher in the Artificial Intelligence group, Wageningen University &amp; Research.</p>
+    <p class="links">
+      <a href="mailto:{{ site.author.email }}">Email</a>
+      <a href="{{ site.author.googlescholar }}">Scholar</a>
+      <a href="{{ site.author.orcid }}">ORCID</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+      <a href="{{ '/cv/' | relative_url }}">CV</a>
+    </p>
+    <p class="season-greeting">Season's greetings from Wageningen.</p>
+  </div>
+</header>
+
+<section class="row">
+  <h2 class="sec">Research</h2>
+  <div class="research">
+    {{ content }}
+  </div>
+</section>
+
+<section>
+  <div class="row pubs-intro">
+    <h2 class="sec">Publications</h2>
+    <p class="note">Newest first. <a href="{{ site.author.googlescholar }}">Full list on Google Scholar</a>.</p>
+  </div>
+  {% assign by_year = site.publications | sort: "date" | reverse | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for g in by_year %}
+  <div class="row year-group">
+    <div class="rail">{{ g.name }}</div>
+    <ul class="pub-list">
+      {% for p in g.items %}
+      <li>
+        <a class="pub-title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        <div class="pub-meta">{{ p.authors_short }}{% if p.venue_short and p.venue_short != "" %}. <i>{{ p.venue_short }}</i>{% endif %}.</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <div class="row pubs-intro">
+    <h2 class="sec">Positions and degrees</h2>
+    <div></div>
+  </div>
+  <div class="row position"><div class="rail-sm">2025&ndash;</div><div><span class="what">Postdoctoral researcher</span><span class="where">Artificial Intelligence group, Wageningen University &amp; Research</span></div></div>
+  <div class="row position"><div class="rail-sm">2025</div><div><span class="what">Ph.D. in Computer Science</span><span class="where">Institute of Computing, University of Campinas</span></div></div>
+  <div class="row position"><div class="rail-sm">2022</div><div><span class="what">M.Sc. in Technology</span><span class="where">School of Technology, University of Campinas</span></div></div>
+  <div class="row position"><div class="rail-sm">2018</div><div><span class="what">B.Sc. in Information Systems</span><span class="where">Fundação Herminio Ometto</span></div></div>
+  <div class="row position"><div class="rail-sm">2015&ndash;21</div><div><span class="what">Quality control analyst</span><span class="where">ESL Consultoria e Serviços em Informática</span></div></div>
+</section>
